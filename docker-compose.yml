@@ -1,0 +1,69 @@
+services:
+  backend:
+    build: ./backend
+    container_name: FR_attendance_web_apis
+    ports:
+      - "8011:8000"
+    volumes:
+      - ./backend:/src
+      - ./testData:/src/testData
+    env_file:
+      - .env
+    environment:
+      # These use the variables defined in your .env
+      - PYTHONPATH=${PYTHONPATH}
+      - DATABASE_URL=${DATABASE_URL}
+      - PYTHONDONTWRITEBYTECODE=${PYTHONDONTWRITEBYTECODE}
+      - ENVIRONMENT=${ENVIRONMENT}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - sentinel_network
+
+  db:
+    image: postgres:15-alpine
+    container_name: FR_attendance_db
+    restart: always
+    env_file:
+      - .env
+    environment:
+      # Explicitly mapping Postgres internals to your .env keys
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - "5433:5432" # External port 5433 for host access
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentinel_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: FR_attendance_pgadmin
+    restart: always
+    environment:
+      # You can also move these to .env if you prefer
+      PGADMIN_DEFAULT_EMAIL: admin@sentinel.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      # This allows pgAdmin to see the 'db' service immediately
+      PGADMIN_CONFIG_SERVER_MODE: 'False' 
+    ports:
+      - "5050:80"
+    networks:
+      - sentinel_network
+    depends_on:
+      - db
+
+networks:
+  sentinel_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
