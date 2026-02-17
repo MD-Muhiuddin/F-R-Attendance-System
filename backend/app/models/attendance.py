@@ -11,7 +11,7 @@ class AttendanceLog(Base):
     employee_id = Column(String, ForeignKey("employees.employee_id"), nullable=False, index=True)
     
     # Timestamps - server_default=func.now() ensures DB-level time accuracy
-    timestamp = Column(DateTime, server_default=func.now(), index=True)
+    timestamp = Column(DateTime(timezone=True), server_default=func.now(), index=True)
     
     # Logic results: 'Present', 'Late', 'Unknown'
     status = Column(String, nullable=False)

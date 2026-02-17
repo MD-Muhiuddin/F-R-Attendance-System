@@ -26,6 +26,12 @@ class DetectionMetadata(BaseModel):
     detection_date: str = Field(..., example="2026-02-14")
     detection_time: str = Field(..., example="17:42:00")
 
+class ShiftDetails(BaseModel):
+    """Shift context for the detected employee."""
+    shift_id: Optional[int] = None
+    shift_name: str = "Default"
+    start_time: str = "09:00:00"
+    end_time: str = "17:00:00"
 # --- MAIN MODELS ---
 
 class FaceDetectionResult(BaseModel):
@@ -33,6 +39,7 @@ class FaceDetectionResult(BaseModel):
     employee_id: str = "Unknown"
     log_status: str
     confidence_score: float
+    shift_info :ShiftDetails
     detection_metadata: DetectionMetadata
     
     
@@ -45,31 +52,5 @@ class FaceDetectResponse(BaseModel):
     class Config:
         # Allows Pydantic to read data from SQLAlchemy objects if needed
         from_attributes = True
-        # json_schema_extra = {
-        #     "example": {
-        #         "status": "success",
-        #         "detections": [
-        #             {
-        #                 "full_name": "MD Muhiuddin",
-        #                 "employee_id": "EMP-2026-001",
-        #                 "log_status": "✅ On-Time Logged",
-        #                 "confidence_score": 0.92,
-        #                 "detection_metadata": {
-        #                     "box": {"top": 100, "right": 400, "bottom": 300, "left": 200},
-        #                     "detection_date": "2026-02-14",
-        #                     "detection_time": "17:42:00"
-        #                 }
-        #             }
-        #         ]
-        #     }
-        # }
-        
-        
-class DetectionResult(BaseModel):
-    full_name: str
-    employee_id: str  
-    log_status: str # Added to show "Late/On-Time/Cooldown"
-    server_time: str 
-    match: Optional[bool] = None
-    box: Optional[list] = None
-    distance: Optional[float] = None
+      
+    

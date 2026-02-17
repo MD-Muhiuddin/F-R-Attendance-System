@@ -78,7 +78,7 @@ class AIService:
         min_dist = float(dists[best_idx])
         
         # 0.6 is standard; 0.5 is stricter for higher security
-        if min_dist < 0.6:
+        if min_dist < 0.5:
             # RETURN THE OBJECT, NOT JUST THE NAME
             return known_employees[best_idx], min_dist
             

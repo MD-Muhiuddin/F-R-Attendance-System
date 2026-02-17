@@ -8,7 +8,7 @@ import time
 BASE_URL = "http://localhost:8011/api/v1"
 ENROLL_URL = f"{BASE_URL}/enrollment/enroll"
 DETECT_URL = f"{BASE_URL}/detection/detect"
-
+shift_id=1
 # Paths for your Linux Mint environment
 ENROLL_DIR = "testData/enroll_data"
 DETECT_DIR = "testData/detect_data"
@@ -22,7 +22,7 @@ def get_base64_image(image_path):
         print(f"  ❌ Error reading {image_path}: {e}")
         return None
 
-def run_automated_test_suite(shift_id=1):
+def run_automated_test_suite(shift_id):
     print("\n🚀 Starting  Automated Test Suite enroll and Detect...")
     
     # 1. Check folders

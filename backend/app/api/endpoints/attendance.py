@@ -1,5 +1,5 @@
 
-from fastapi import APIRouter, Depends, HTTPException,status
+from fastapi import APIRouter, Depends, HTTPException,Response
 from sqlalchemy.orm import Session
 from typing import List
 from app.core.database import get_db
@@ -28,3 +28,28 @@ async def remove_log(log_id: int, db: Session = Depends(get_db)):
 
 
 
+@router.get("/report/csv")
+async def download_csv_report(
+    report_type: str, 
+    year: int, 
+    month: int = None, 
+    week: int = None, 
+    db: Session = Depends(get_db)
+):
+    """Clean Endpoint: Returns a raw CSV data file."""
+    
+    csv_data = AttendanceService.generate_attendance_csv(
+        db, report_type, year, month, week
+    )
+
+    if not csv_data:
+        raise HTTPException(status_code=404, detail="No data found.")
+
+    filename = f"Attendance_{report_type}_{year}.csv"
+    
+    # Returning as a Response with 'text/csv' media type
+    return Response(
+        content=csv_data,
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename={filename}"}
+    )

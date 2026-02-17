@@ -1,12 +1,11 @@
 services:
   backend:
     build: ./backend
-    container_name: FR_attendance_web_apis
+    container_name: FR_attendance_API
     ports:
       - "8011:8000"
     volumes:
       - ./backend:/src
-      - ./testData:/src/testData
     env_file:
       - .env
     environment:
@@ -15,6 +14,7 @@ services:
       - DATABASE_URL=${DATABASE_URL}
       - PYTHONDONTWRITEBYTECODE=${PYTHONDONTWRITEBYTECODE}
       - ENVIRONMENT=${ENVIRONMENT}
+      - TZ=Asia/Dhaka
     depends_on:
       db:
         condition: service_healthy
@@ -23,7 +23,7 @@ services:
 
   db:
     image: postgres:15-alpine
-    container_name: FR_attendance_db
+    container_name: FR_attendance_DB
     restart: always
     env_file:
       - .env
@@ -32,6 +32,7 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
+      - TZ=Asia/Dhaka
     ports:
       - "5433:5432" # External port 5433 for host access
     volumes:

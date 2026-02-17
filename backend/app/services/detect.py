@@ -29,7 +29,7 @@ class DetectionService:
             
             analysis_results.append({
                 "employee": employee,  # The SQLAlchemy object or None
-                "distance": dist,
+                "distance": float(dist),
                 "box": {
                     "top": int(top), 
                     "right": int(right), 
