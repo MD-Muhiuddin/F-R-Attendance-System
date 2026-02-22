@@ -1,11 +1,13 @@
-# 🛡️ Sentinel AI - Face Recognition Attendance System
+# 🛡️ Face Recognition Attendance System
+
+<img src="./ShowCase/work Flow diagram.png" alt="Alt Text" width="800" hight="500">
 
 ![Status](https://img.shields.io/badge/Status-Development-orange)
 ![Architecture](https://img.shields.io/badge/Architecture-Clean--Service--Oriented-blue)
 ![AI-Engine](https://img.shields.io/badge/AI-HOG--128D-green)
 
 
-Sentinel AI is a professional-grade biometric attendance solution designed with **Clean Architecture** and an **Incremental SDLC Model**. The system automates employee check-ins using 128-dimensional facial feature extraction and enforces complex business rules such as grace periods, late logging, and check-in cooldowns.
+A professional-grade biometric attendance solution designed with **Clean Architecture** and an **Incremental SDLC Model**. The system automates employee check-ins using 128-dimensional facial feature extraction and enforces complex business rules such as grace periods, late logging, and check-in cooldowns (Add attendance log after a period of time).
 
 ---
 
@@ -30,27 +32,55 @@ The system follows a **Separation of Concerns** principle to ensure high maintai
 ---
 
 ## 🛠️ Tech Stack
-* **Backend:** FastAPI (Python 3.10+)
+* **Backend:** FastAPI (Python 3.12)
 * **Database:** PostgreSQL 15 (Dockerized)
 * **AI/CV:** OpenCV, Dlib, face_recognition
 * **ORM:** SQLAlchemy 2.0
-* **OS:** Linux Mint 21.3 (Host Environment)
+* **OS:** Ubuntu 24.04.4 LTS
 * **DevOps:** Docker & Docker-Compose
 
 ---
 
 ## 📂 Directory Structure
 ```text
-app/
-├── api/             # API Routers & Unified api_router.py
-│   └── endpoints/   # Individual modules (shifts, attendance, etc.)
-├── services/        # Business logic & AI Processing
-├── models/          # SQLAlchemy Database Models
-├── schemas/         # Pydantic Data Validation Schemas
-├── core/            # Database engine & Core configuration
-└── main.py          # Application entry point
-└── main.py 
-
+📦 sentinel-ai-attendance
+├── 📂 backend                  # FastAPI Application Root
+│   ├── 📂 app                  # Core Application Logic
+│   │   ├── 📂 api              # API Routing Layer
+│   │   │   └── 📂 endpoints
+│   │   │       ├──  detection.py      # Face detection & logging API
+│   │   │       ├──  employees.py      # Employee CRUD operations
+│   │   │       ├──  attendance.py     # Attendance & CSV reporting API
+│   │   │       └──  shifts.py         # Shift configuration API
+│   │   │
+│   │   ├── 📂 core             # System Configuration
+│   │   │   ├──  config.py         # Environment variables
+│   │   │   └──  database.py       # SQLAlchemy setup & DB session
+│   │   │
+│   │   ├── 📂 models           # SQLAlchemy Database Models
+│   │   │   ├──  employee.py       # Employee schema (w/ Department)
+│   │   │   ├──  attendance.py     # Timezone-aware Attendance logs
+│   │   │   └──  shift.py          # Shift timing & grace periods
+│   │   │
+│   │   ├── 📂 schemas          # Pydantic Validation Schemas
+│   │   │   ├──  faceSchemas.py        # Detection, ShiftInfo, Metadata models
+│   │   │   ├──  employeeSchemas.py    # Employee validation
+│   │   │   └──  attendanceShcemas.py  # Log and Report validation
+│   │   │
+│   │   ├── 📂 services         # Business & AI Logic (The "Brain")
+│   │   │   ├── ai_service.py     # Face encoding & distance math
+│   │   │   ├── detect.py         # Frame analysis & match logic
+│   │   │   └── attendance.py     # Late checks, cooldowns, CSV export
+│   │   │
+│   │   └──  main.py          # FastAPI application entry point
+│   │
+│   ├──  Dockerfile           # Backend container instructions
+│   └──  requirements.txt     # Python dependencies (FastAPI, OpenCV, Pandas)
+│
+├──  Test                     # all test Scripts and Test Data ( Review code before use Test scripts) 
+├──  docker-compose.yml       # Multi-container orchestration (DB + API)
+├──  .env                     # Environment variables (DB credentials, TZ)
+└──  README.md                # Project documentation
 ```
 
 ## Launch Infrastructure
@@ -61,3 +91,12 @@ docker-compose up --build
 ```bash
 http://localhost:8011/docs
 ```
+
+### Face Detection demonstration
+#### Ligh mode
+<img src="./ShowCase/light.gif" alt="Alt Text" width="800" hight="400">
+
+### Dark mode
+I take the camera feed from IP camera in The Dark.. it is working perfectly.
+<br>
+<img src="./ShowCase/dark.gif" alt="Alt Text" width="800" hight="400">
