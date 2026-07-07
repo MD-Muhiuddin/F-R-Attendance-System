@@ -43,31 +43,31 @@ The system follows a **Separation of Concerns** principle to ensure high maintai
 
 ## 📂 Directory Structure
 ```text
-📦 sentinel-ai-attendance
-├── 📂 backend                  # FastAPI Application Root
-│   ├── 📂 app                  # Core Application Logic
-│   │   ├── 📂 api              # API Routing Layer
-│   │   │   └── 📂 endpoints
+ sentinel-ai-attendance
+├──  backend                  # FastAPI Application Root
+│   ├── app                  # Core Application Logic
+│   │   ├──  api              # API Routing Layer
+│   │   │   └──  endpoints
 │   │   │       ├──  detection.py      # Face detection & logging API
 │   │   │       ├──  employees.py      # Employee CRUD operations
 │   │   │       ├──  attendance.py     # Attendance & CSV reporting API
 │   │   │       └──  shifts.py         # Shift configuration API
 │   │   │
-│   │   ├── 📂 core             # System Configuration
+│   │   ├──  core             # System Configuration
 │   │   │   ├──  config.py         # Environment variables
 │   │   │   └──  database.py       # SQLAlchemy setup & DB session
 │   │   │
-│   │   ├── 📂 models           # SQLAlchemy Database Models
+│   │   ├──  models           # SQLAlchemy Database Models
 │   │   │   ├──  employee.py       # Employee schema (w/ Department)
 │   │   │   ├──  attendance.py     # Timezone-aware Attendance logs
 │   │   │   └──  shift.py          # Shift timing & grace periods
 │   │   │
-│   │   ├── 📂 schemas          # Pydantic Validation Schemas
+│   │   ├──  schemas          # Pydantic Validation Schemas
 │   │   │   ├──  faceSchemas.py        # Detection, ShiftInfo, Metadata models
 │   │   │   ├──  employeeSchemas.py    # Employee validation
 │   │   │   └──  attendanceShcemas.py  # Log and Report validation
 │   │   │
-│   │   ├── 📂 services         # Business & AI Logic (The "Brain")
+│   │   ├──  services         # Business & AI Logic (The "Brain")
 │   │   │   ├── ai_service.py     # Face encoding & distance math
 │   │   │   ├── detect.py         # Frame analysis & match logic
 │   │   │   └── attendance.py     # Late checks, cooldowns, CSV export
